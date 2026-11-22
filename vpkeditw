@@ -36,4 +36,6 @@ set -m
 
 trap 'pgrep -l vpkedit | grep -qv vpkeditw || kill "$(cat "$PIDFILE")"' EXIT
 
+cd "$(dirname "$1")" || true
+
 vpkedit "$(readlink -f "$1")"
