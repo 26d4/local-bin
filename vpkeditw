@@ -5,7 +5,7 @@ depend inotifywait vpkedit mkdir pgrep grep hlmv xdg-open readlink cat ps pkill 
 LANDDIR="${XDG_CACHE_HOME:-$HOME/.cache}/0_VPKEDIT_PREVIEW"
 PIDFILE="${XDG_RUNTIME_DIR?}/vpkedit-preview.pid"
 
-set -m
+set -mx
 
 (
 	if [[ -e "$PIDFILE" ]] && ps -p "$(cat "$PIDFILE")"; then
@@ -25,7 +25,12 @@ set -m
 		case "$FILE" in
 			(*.vtx|*.vvd|*.phy|*.ani);;
 			(*.mdl)
-				hlmv "$TMPDIR/$FILE" &
+				(
+					if [[ ! -e "$TMPDIR/${FILE%.mdl}.vvd" ]]; then
+						inotifywait -qq -t1 -e close_write --include "^${FILE%.mdl}.vvd\$" "$TMPDIR"
+					fi
+					hlmv "$TMPDIR/$FILE"
+				) &
 				;;
 			(*)
 				xdg-open "$TMPDIR/$FILE" &
