@@ -29,7 +29,7 @@ GAMEDIR=$(
 	pwd -P
 )
 
-mapfile -td '' HLMVS < <(find "$GAMEDIR" -nowarn -maxdepth 4 -iname 'hlmv.exe' -printf '%p\0%P\0')
+mapfile -td '' HLMVS < <(find "$GAMEDIR" '!' -readable -prune -o -nowarn -maxdepth 4 -iname 'hlmv.exe' -printf '%p\0%P\0')
 
 if (( ${#HLMVS[@]} == 0 )); then
 	mapfile -td '' HLMVS < <(
