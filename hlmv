@@ -45,7 +45,7 @@ HLMV=$(
 		1|2) echo "${HLMVS[0]}";;
 		*)
 			printf '%s\0' "${HLMVS[@]}" |
-			xargs -0 zenity --width=300 --height=250 --list --column=_ --column=HLMV --hide-column=1 --text='Select HLMV variant'
+			xargs -0 zenity --width=300 --height=350 --list --column=_ --column=HLMV --hide-column=1 --text='Select HLMV variant'
 		;;
 	esac
 )
