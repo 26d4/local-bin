@@ -68,7 +68,7 @@ if [[ -z "$VPROJECT" ]]; then
 			1|2) echo "${MODDIRS[0]}";;
 			*)
 				printf '%s\0' "${MODDIRS[@]}" |
-				xargs -0 zenity --width=300 --height=250 --list --column=_ --column=Directory --hide-column=1 --text='Select mod directory'
+				xargs -0 zenity --width=300 --height=350 --list --column=_ --column=Directory --hide-column=1 --text='Select mod directory'
 			;;
 		esac
 	)
